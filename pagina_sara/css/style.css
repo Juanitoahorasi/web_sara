@@ -1,0 +1,534 @@
+
+@font-face{
+  font-family: "Great Vibes";
+  src: url("../media/fonts/GreatVibes-Regular.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Libre Baskerville";
+  src: url("../media/fonts/LibreBaskerville-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Libre Baskerville";
+  src: url("../media/fonts/LibreBaskerville-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* =========================================================
+   VARIABLES GLOBALES (sitio + FAQ)
+   ========================================================= */
+:root{
+  /* Tipografías del sitio */
+  --font-title: "Great Vibes", cursive;
+  --font-body: "Libre Baskerville", serif;
+
+  /* Colores base del sitio */
+  --bg: #ffffff;
+  --text: #111;
+  --nav-bg: #ffbe30;
+  --nav-text: #070707;
+
+  /* FAQ (colores/variables del componente) */
+  --clr-primary-1: hsl(205, 86%, 17%);
+  --clr-primary-2: hsl(205, 77%, 27%);
+  --clr-primary-3: hsl(205, 72%, 37%);
+  --clr-primary-4: hsl(205, 63%, 48%);
+  --clr-primary-5: #49a6e9;
+  --clr-primary-6: hsl(205, 89%, 70%);
+  --clr-primary-7: hsl(205, 90%, 76%);
+  --clr-primary-8: hsl(205, 86%, 81%);
+  --clr-primary-9: hsl(205, 90%, 88%);
+  --clr-primary-10: hsl(205, 100%, 96%);
+
+  --clr-grey-1: hsl(209, 61%, 16%);
+  --clr-grey-2: hsl(211, 39%, 23%);
+  --clr-grey-3: hsl(209, 34%, 30%);
+  --clr-grey-4: hsl(209, 28%, 39%);
+  --clr-grey-5: hsl(210, 22%, 49%);
+  --clr-grey-6: hsl(209, 23%, 60%);
+  --clr-grey-7: hsl(211, 27%, 70%);
+  --clr-grey-8: hsl(210, 31%, 80%);
+  --clr-grey-9: hsl(212, 33%, 89%);
+  --clr-grey-10: hsl(210, 36%, 96%);
+
+  --clr-white: #fff;
+  --clr-gold: #c59d5f;
+
+  --transition: all 0.3s linear;
+  --spacing: 0.25rem;
+  --radius: 0.5rem;
+  --light-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  --dark-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+  --max-width: 1170px;
+  --fixed-width: 620px;
+}
+
+
+/* =========================================================
+   RESET / BASE
+   ========================================================= */
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: var(--font-body);
+  text-align: center;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+
+/* =========================================================
+   HEADER / BRANDING
+   ========================================================= */
+
+.header{
+  position: relative;
+  z-index: 1;                 /* por encima de partículas */
+  padding: 40px 16px 40px;    /* más aire arriba */
+  margin-bottom: 2px;        /* separación con el nav/main */
+}
+
+.header-inner{
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Logo futuro */
+.logo{
+  width: 200px;        /* ajustable */
+  height: auto;
+  margin-bottom: 2px;
+  opacity: 0.95;
+}
+
+
+.titulo{
+  font-family: var(--font-title);
+  font-style: normal;
+  font-size: 7rem;
+  margin-bottom: 8px;
+}
+
+.subtitulo{
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+
+  /* jerarquía sin 3ra fuente */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav{
+  font-family: var(--font-body);
+  background: var(--nav-bg);
+  padding: 14px 16px;
+
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nav a{
+  color: var(--nav-text);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.nav a:hover{
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   LAYOUT GENERAL DEL CONTENIDO
+   ========================================================= */
+.main{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section{
+  padding: 50px 0;
+}
+
+
+/* =========================================================
+   TIPOGRAFÍA DE SECCIONES (sin 3ra fuente)
+   ========================================================= */
+.section h2{
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.section p{
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   LISTAS
+   ========================================================= */
+ul{
+  list-style-position: inside;
+  margin-top: 12px;
+}
+
+li{
+  margin: 6px 2px; /* FIX: unidad */
+}
+
+
+/* =========================================================
+   IMÁGENES / VIDEO (responsive simple)
+   ========================================================= */
+img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 2px;
+}
+
+video{
+  max-width: 100%;
+  height: auto;
+  margin-top: 0px;
+}
+
+
+/* =========================================================
+   CONTACTO (iconos)
+   ========================================================= */
+.contacto-iconos{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin-top: 30px;
+}
+
+.contacto-iconos a{
+  font-size: 5rem;
+  color: #000;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contacto-iconos a:hover{
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   FAQ / PREGUNTAS (SCOPED: SOLO AFECTA A .questions)
+   ---------------------------------------------------------
+   - No tocamos <main> global
+   - No redefinimos body global
+   - Depende de tu JS: .show-text
+   ========================================================= */
+
+/* contenedor del FAQ */
+.section-center{
+  width: 100%;
+  margin: 0 auto;
+  max-width: var(--fixed-width);
+}
+
+@media screen and (min-width: 992px){
+  .section-center{
+    width: 95vw;
+  }
+}
+
+/* título del FAQ */
+.questions .title{
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+}
+
+.questions .title h2{
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* bloque pregunta */
+.questions .question{
+  background-color: var(--clr-white);
+  border-radius: var(--radius);
+  box-shadow: var(--light-shadow);
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.questions .question-title{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: capitalize;
+  padding-bottom: 1rem;
+}
+
+.questions .question-title p{
+  margin-bottom: 0;
+  letter-spacing: var(--spacing);
+  color: var(--clr-grey-1);
+}
+
+/* botón + / - */
+.questions .question-btn{
+  font-size: 1.5rem;
+  background: transparent;
+  border-color: transparent;
+  cursor: pointer;
+  color: var(--clr-gold);
+  transition: var(--transition);
+}
+
+.questions .question-btn:hover{
+  transform: rotate(90deg);
+}
+
+/* respuesta */
+.questions .question-answer{
+  padding: 1rem 0 1.5rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* texto dentro del FAQ */
+.questions p{
+  margin-bottom: 1.25rem;
+  color: var(--clr-grey-5);
+}
+
+/* ocultar/mostrar (dependiente del JS) */
+.questions .question-answer{
+  display: none;
+}
+
+.questions .show-text .question-answer{
+  display: block;
+}
+
+.questions .minus-icon{
+  display: none;
+}
+
+.questions .show-text .minus-icon{
+  display: inline;
+}
+
+.questions .show-text .plus-icon{
+  display: none;
+}
+
+
+/* =========================================================
+   PARTICLES BACKGROUND (visible detrás del contenido)
+   ========================================================= */
+
+#particles-js{
+  position: fixed;
+  inset: 0;
+  z-index: 0;              
+  pointer-events: none;
+  background: transparent;
+}
+
+/* “velo” suave para legibilidad (opcional) */
+#particles-js::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55); /* ajustá a gusto */
+}
+
+/* Todo tu contenido por arriba de las partículas */
+.header,
+.nav,
+.questions,
+.main,
+.footer{
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   SERVICIOS - TARJETAS HORIZONTALES CON OVERLAY
+   (IMAGEN 100% + TEXTO EN HOVER)
+   ========================================================= */
+
+.servicios{
+  text-align: center;
+}
+
+/* Grid responsivo */
+.servicios-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  margin-top: 30px;
+  align-items: stretch;
+}
+
+/* Card horizontal: ancho libre, alto fijo */
+.servicio-card{
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #000;
+  cursor: pointer;
+
+  height: 240px;              /* HORIZONTAL: ajustá 190–240 */
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.08);
+
+  /* Para que el hover no “tiemble” en algunos navegadores */
+  transform: translateZ(0);
+}
+
+/* Imagen llena siempre la tarjeta */
+.servicio-card img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;          /* LLENA (recorta si hace falta) */
+  object-position: center;    /* cambiá a center top si querés */
+  display: block;
+
+  transform: scale(1.02);
+  transition: transform 350ms ease, filter 350ms ease;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+/* Oscurecer un toque para que el título se lea */
+.servicio-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.55) 0%,
+    rgba(0,0,0,0.20) 50%,
+    rgba(0,0,0,0.00) 100%
+  );
+  z-index: 1;
+}
+
+/* Título corto siempre visible */
+.servicio-card h3{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+
+  margin: 0;
+  color: #ffffff;
+
+  font-family: var(--font-body);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1rem;
+
+  /* Evita que se corte feo si es largo */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
+}
+
+/* Overlay (texto detallado) oculto por defecto */
+.servicio-overlay{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 24px;
+  color: #fff;
+  background: rgba(0,0,0,0.72);
+
+  opacity: 0;
+  transform: translateY(8%);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+/* Texto overlay */
+.servicio-overlay p{
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 34ch;
+}
+
+/* Hover/focus: aparece overlay + leve zoom */
+.servicio-card:hover img,
+.servicio-card:focus-within img{
+  transform: scale(1.08);
+  filter: saturate(1.1) contrast(1.05);
+}
+
+.servicio-card:hover .servicio-overlay,
+.servicio-card:focus-within .servicio-overlay{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Opcional: feedback de “clickable” */
+.servicio-card:hover{
+  box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+}
+
+/* Mobile: si no hay hover real, el overlay queda más amable al toque */
+@media (hover: none){
+  .servicio-overlay{
+    background: rgba(0,0,0,0.68);
+  }
+}
